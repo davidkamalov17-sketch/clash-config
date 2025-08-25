@@ -1,0 +1,42 @@
+port: 7890
+socks-port: 7891
+allow-lan: true
+mode: global
+log-level: info
+external-controller: 127.0.0.1:9090
+
+dns:
+  enable: true
+  listen: 0.0.0.0:5353
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  nameserver:
+    - 8.8.8.8
+    - 1.1.1.1
+  fallback:
+    - 8.8.4.4
+    - 1.0.0.1
+  fake-ip-filter:
+    - "*.lan"
+    - "stun.*.*"
+    - "stun.*.*.*"
+    - "*.stun.*.*"
+    - "*.stun.*.*.*"
+    - "*.stun.*.*.*.*"
+
+proxies:
+  - name: "USA-Proxy"
+    type: socks5
+    server: gate.proxypanda.com
+    port: 1080
+    username: proxy1111-country-us-ipv4-true-sid-oai90ar4ptb1s-ttl-7m
+    password: YG5BrF76Ztxn
+
+proxy-groups:
+  - name: "Proxy"
+    type: select
+    proxies:
+      - "USA-Proxy"
+
+rules:
+  - MATCH,Proxy
