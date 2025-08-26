@@ -29,7 +29,7 @@ proxies:
     type: socks5
     server: gate.proxypanda.com
     port: 1080
-    username: proxy1111-country-us-ipv4-true-sid-xxfxk8i41ddp8
+    username: proxy1111-country-us-region-california-ipv4-true-sid-uqne1nihet9ms
     password: YG5BrF76Ztxn
 
 proxy-groups:
@@ -40,4 +40,5 @@ proxy-groups:
 
 rules:
   - MATCH,Proxy
+
 
